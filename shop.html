@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopKart — Online Shopping in Pakistan | Deals, Electronics, Home</title>
+<meta name="description" content="ShopKart sample store: electronics, home, fashion deals in PKR. Order on WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eaeded;color:#0f1111;font-size:14px}
+a{color:#2162a1;text-decoration:none}a:hover{text-decoration:underline;color:#c7511f}
+header{background:#131921;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 14px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;color:#fff}.logo span{color:#ff9900}
+.deliver{font-size:12px;color:#ccc}.deliver b{display:block;color:#fff;font-size:14px}
+.search{flex:1;display:flex;min-width:260px;height:42px;border-radius:5px;overflow:hidden;background:#fff}
+.search select{border:0;background:#f3f3f3;padding:0 8px;max-width:110px}
+.search input{flex:1;border:0;padding:0 12px;font-size:15px;outline:none}
+.search button{border:0;background:#febd69;padding:0 18px;font-size:18px;cursor:pointer}
+.hitem{font-size:12px;color:#fff}.hitem b{display:block;font-size:14px}
+.cart{position:relative;font-size:26px;color:#fff;background:none;border:0;cursor:pointer}
+.cart em{position:absolute;top:-6px;left:14px;background:#f08804;color:#131921;font-style:normal;font-weight:800;border-radius:50%;padding:1px 7px;font-size:13px}
+nav{background:#232f3e;color:#fff;padding:8px 14px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;font-size:14px}
+.hero{background:linear-gradient(120deg,#0b3d66,#1488a6 55%,#7fd1c0);color:#fff;padding:54px 24px 90px}
+.hero h1{font-size:40px;margin:0 0 10px}.hero p{font-size:17px;max-width:560px}
+.btn{display:inline-block;background:#ffd814;color:#0f1111;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer}
+.wrap{max-width:1400px;margin:-64px auto 0;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;padding:18px;border-radius:6px;box-shadow:0 1px 4px #0002}
+.card h2{font-size:21px;margin:0 0 12px}
+.visual{height:170px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;margin-bottom:12px}
+.price{font-size:26px;font-weight:700}.price small{font-size:13px}
+.old{color:#565959;text-decoration:line-through}.deal{background:#cc0c39;color:#fff;padding:3px 8px;border-radius:4px;font-weight:700;font-size:12px}
+.stars{color:#f08804;letter-spacing:2px}.sample{color:#565959;font-size:12px}
+section{max-width:1400px;margin:26px auto;padding:0 16px}
+.cats{display:flex;gap:12px;flex-wrap:wrap}.cats span{background:#fff;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+footer{margin-top:40px}.top{background:#37475a;color:#fff;text-align:center;padding:15px;cursor:pointer}
+.foot{background:#232f3e;color:#ddd;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;padding:36px 24px}
+.foot a{color:#ddd;display:block;margin:7px 0;font-size:13px}.legal{background:#131a22;color:#ccc;text-align:center;padding:20px;font-size:12px}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(360px,92vw);background:#fff;box-shadow:-4px 0 20px #0004;padding:20px;transform:translateX(105%);transition:.25s;z-index:9;overflow:auto}
+.drawer.open{transform:none}.drawer h2{margin-top:0}.wa{display:block;text-align:center;background:#22c55e;color:#fff;padding:14px;border-radius:999px;font-weight:800;margin-top:16px}
+@media(max-width:700px){.hero h1{font-size:30px}.deliver,.hitem.hide{display:none}}
+</style></head><body>
+<header>
+<a class="logo" href="#">Shop<span>Kart</span></a>
+<div class="deliver">Deliver to<b>Timergara, Pakistan</b></div>
+<form class="search" onsubmit="return false"><select id="cat"><option>All</option><option>Electronics</option><option>Home</option><option>Fashion</option><option>Sports</option></select><input id="q" placeholder="Search ShopKart" oninput="filter()"><button aria-label="Search">🔍</button></form>
+<div class="hitem">Hello, sign in<b>Account &amp; Lists</b></div>
+<div class="hitem hide">Returns<b>&amp; Orders</b></div>
+<button class="cart" onclick="toggleCart()" aria-label="Cart">🛒<em id="count">0</em></button>
+</header>
+<nav><a href="#">☰ All</a><a href="#deals">Today's Deals</a><a href="#cats">Categories</a><a href="#">Customer Service</a><a href="#">Sell on ShopKart</a></nav>
+<div class="hero"><h1>Big Deals Week</h1><p>Electronics, home essentials and more — sample store demo with prices in PKR. Order easily on WhatsApp.</p><a class="btn" href="#deals">Shop deals</a></div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<section id="cats"><h2>Shop by category</h2><div class="cats"><span onclick="setCat('Electronics')">Electronics</span><span onclick="setCat('Home')">Home</span><span onclick="setCat('Fashion')">Fashion</span><span onclick="setCat('Sports')">Sports</span><span onclick="setCat('All')">All</span></div></section>
+<section id="deals"><h2>Today's deals</h2><p>Sample prices for demo. Real products, photos and prices will be added for the client.</p></section>
+<footer><div class="top" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+<div class="foot"><div><b>Get to Know Us</b><a href="#">About ShopKart</a><a href="#">Careers</a></div><div><b>Make Money</b><a href="#">Sell products</a><a href="#">Become a partner</a></div><div><b>Payment</b><a href="#">Cash on Delivery</a><a href="#">JazzCash / Easypaisa</a></div><div><b>Help</b><a href="#">Your Orders</a><a href="#">Returns</a><a href="#">Contact</a></div></div>
+<div class="legal">ShopKart sample demo. Prices and ratings are sample only.</div></footer>
+<aside class="drawer" id="drawer"><button onclick="toggleCart()" style="float:right">✕</button><h2>Your Cart</h2><div id="items">Cart is empty.</div><p><b id="total"></b></p><a class="wa" id="wa" target="_blank" href="https://wa.me/923341807887?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a></aside>
+<script>
+const P=[
+{n:"Wireless Earbuds Pro",c:"Electronics",p:3499,o:5999,g:"linear-gradient(135deg,#2563eb,#06b6d4)",i:"🎧"},
+{n:"Smart Watch Series 8",c:"Electronics",p:4999,o:8999,g:"linear-gradient(135deg,#111827,#6d28d9)",i:"⌚"},
+{n:"Non-Stick Cookware Set",c:"Home",p:6499,o:9999,g:"linear-gradient(135deg,#b45309,#f59e0b)",i:"🍳"},
+{n:"Cotton Bedsheet King",c:"Home",p:2799,o:4500,g:"linear-gradient(135deg,#047857,#34d399)",i:"🛏️"},
+{n:"Men Running Shoes",c:"Fashion",p:3999,o:6500,g:"linear-gradient(135deg,#be123c,#fb7185)",i:"👟"},
+{n:"Women Handbag",c:"Fashion",p:2999,o:5200,g:"linear-gradient(135deg,#9333ea,#ec4899)",i:"👜"},
+{n:"Adjustable Dumbbell 10kg",c:"Sports",p:5499,o:8000,g:"linear-gradient(135deg,#334155,#94a3b8)",i:"🏋️"},
+{n:"Bluetooth Speaker",c:"Electronics",p:4299,o:7000,g:"linear-gradient(135deg,#0f766e,#2dd4bf)",i:"🔊"}];
+let cart=[];
+function render(list){document.getElementById('grid').innerHTML=list.map((x)=>{let i=P.indexOf(x);return `<article class="card"><h2>${x.c}</h2><div class="visual" style="background:${x.g}">${x.i}</div><b>${x.n}</b><div class="stars">★★★★☆ <span class="sample">sample rating</span></div><span class="deal">-${Math.round((1-x.p/x.o)*100)}%</span> <span class="price"><small>Rs</small> ${x.p.toLocaleString()}</span> <span class="old">Rs ${x.o.toLocaleString()}</span><p><button class="btn" onclick="add(${i})">Add to Cart</button></p></article>`}).join('')||'<p>No products found.</p>'}
+function filter(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;render(P.filter(x=>(c=='All'||x.c==c)&&x.n.toLowerCase().includes(q)))}
+function setCat(c){document.getElementById('cat').value=c;filter();scrollTo({top:300,behavior:'smooth'})}
+function add(i){cart.push(P[i]);update()}
+function update(){document.getElementById('count').textContent=cart.length;let t=cart.reduce((s,x)=>s+x.p,0);
+document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<p>${x.i} ${x.n}<br><b>Rs ${x.p.toLocaleString()}</b></p>`).join(''):'Cart is empty.';
+document.getElementById('total').textContent=cart.length?'Total: Rs '+t.toLocaleString():'';
+let msg='Hello, I want to order: '+cart.map(x=>x.n+' (Rs '+x.p+')').join(', ')+' Total Rs '+t;
+document.getElementById('wa').href='https://wa.me/923341807887?text='+encodeURIComponent(msg)}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
+render(P);
+</script></body></html>
