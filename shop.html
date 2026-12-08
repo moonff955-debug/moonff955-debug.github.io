@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShopKart — Online Shopping | Deals, Electronics, Home</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="ShopKart sample store: deals, electronics, home and fashion. Search, cart and order on WhatsApp.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eaeded;color:#0f1111;font-size:14px;line-height:1.4}
@@ -50,23 +52,34 @@ footer{margin-top:40px}.top{background:#37475a;color:#fff;text-align:center;padd
 .list{max-height:230px;overflow:auto;border:1px solid #d5d9d9;border-radius:8px;margin-top:8px}
 .list button{display:flex;justify-content:space-between;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee;padding:11px 13px}.list button:hover{background:#f0f8ff}
 .msg{background:#fef8e7;border:1px solid #f3d27a;padding:11px;border-radius:8px;display:none;margin-top:12px}
+.cats button.chosen{background:#ffd814;outline:2px solid #f08804}
+.prefNote{display:none;background:#fef8e7;border:1px solid #f3d27a;border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.prefNote button{margin-left:10px;border:1px solid #d5d9d9;background:#fff;border-radius:999px;padding:5px 12px;font-weight:700}
+.welcomeCats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.welcomeCats button{border:1px solid #d5d9d9;background:#f8fafa;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px}
+.welcomeCats button.on{background:#ffd814;border-color:#f08804;outline:2px solid #f08804}
+.welcomeActions{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.skipBtn{border:1px solid #d5d9d9;background:#fff;border-radius:999px;padding:10px 20px;font-weight:700}
+.lockWrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.lockVisual{font-size:64px;background:#131921;border:4px solid #f08804;border-radius:50%;width:120px;height:120px;display:flex;align-items:center;justify-content:center;flex:none}
+.lockWrap>div:last-child{flex:1;min-width:240px}
 @media(max-width:760px){.hero h1{font-size:30px}.hideM{display:none}.search{order:5;flex-basis:100%}}
 </style></head><body>
 <header>
 <button class="hbox logo" onclick="scrollTo({top:0,behavior:'smooth'})">Shop<span>Kart</span></button>
 <button class="hbox" onclick="openModal('countryModal')"><span class="small" data-i="deliver">Deliver to</span><span class="bold" id="deliverCountry">📍 Pakistan</span></button>
-<form class="search" onsubmit="return false"><select id="cat" aria-label="Category"><option>All</option><option>Electronics</option><option>Home</option><option>Fashion</option><option>Sports</option></select><input id="q" placeholder="Search ShopKart" oninput="filter()"><button aria-label="Search">🔍</button></form>
+<form class="search" onsubmit="return false"><select id="cat" aria-label="Category"><option>All</option><option>Electronics</option><option>Home</option><option>Fashion</option><option>Sports</option><option>Kitchen</option><option>Pets</option><option>Gaming</option></select><input id="q" placeholder="Search ShopKart" oninput="filter()"><button aria-label="Search">🔍</button></form>
 <button class="hbox" onclick="openModal('langModal')"><span class="small">🌐</span><span class="bold" id="langName">English</span></button>
 <button class="hbox" onclick="openModal('authModal')"><span class="small" id="hello" data-i="hello">Hello, sign in</span><span class="bold" data-i="account">Account &amp; Lists</span></button>
 <button class="hbox hideM" onclick="openModal('ordersModal')"><span class="small" data-i="returns">Returns</span><span class="bold" data-i="orders">&amp; Orders</span></button>
 <button class="hbox cartbtn" onclick="toggleCart()" aria-label="Cart">🛒<em id="count">0</em></button>
 </header>
-<nav><a href="#cats">☰ <span data-i="all">All</span></a><a href="#deals" data-i="deals">Today's Deals</a><a href="#cats" data-i="categories">Categories</a><a href="#about" data-i="about">About</a><a href="#payment" data-i="payment">Payment</a><a href="#shipping" data-i="shipping">Worldwide Shipping</a><a href="#help" data-i="help">Help &amp; Returns</a><a href="#contact" data-i="contact">Contact</a></nav>
+<nav><a href="#cats">☰ <span data-i="all">All</span></a><a href="#deals" data-i="deals">Today's Deals</a><a href="#cats" data-i="categories">Categories</a><a href="#about" data-i="about">About</a><a href="#payment" data-i="payment">Payment</a><a href="#shipping" data-i="shipping">Worldwide Shipping</a><a href="#help" data-i="help">Help &amp; Returns</a><a href="#security">🔒 Security &amp; Privacy</a><a href="#contact" data-i="contact">Contact</a></nav>
 
 <div class="hero"><h1 data-i="hero">Big Deals Week</h1><p data-i="heroText">Electronics, home essentials and more — sample store demo with prices in PKR. Order easily on WhatsApp.</p><a class="btn" href="#deals" data-i="shopDeals">Shop deals</a></div>
-<main class="wrap"><div class="grid" id="grid"></div></main>
+<main class="wrap"><div class="prefNote" id="prefNote"></div><div class="grid" id="grid"></div></main>
 
-<section id="cats"><h2 data-i="categories">Categories</h2><div class="cats"><button onclick="setCat('Electronics')">Electronics</button><button onclick="setCat('Home')">Home</button><button onclick="setCat('Fashion')">Fashion</button><button onclick="setCat('Sports')">Sports</button><button onclick="setCat('All')">All</button></div></section>
+<section id="cats"><h2 data-i="categories">Categories</h2><div class="cats"><button data-cat="Electronics" onclick="setCat('Electronics')">Electronics</button><button data-cat="Home" onclick="setCat('Home')">Home</button><button data-cat="Fashion" onclick="setCat('Fashion')">Fashion</button><button data-cat="Sports" onclick="setCat('Sports')">Sports</button><button data-cat="Kitchen" onclick="setCat('Kitchen')">Kitchen</button><button data-cat="Pets" onclick="setCat('Pets')">Pets</button><button data-cat="Gaming" onclick="setCat('Gaming')">Gaming</button><button data-cat="All" onclick="setCat('All')">All</button></div></section>
 <section id="deals"><h2 data-i="deals">Today's Deals</h2><p>Sample prices for demo. Real products, photos and prices will be added for the client.</p></section>
 <section id="about"><div class="panel"><h2 data-i="about">About</h2><p>ShopKart is a sample online store demo. The final store name and logo will be decided by the owner later. We aim to offer quality products, clear prices, easy ordering on WhatsApp, and friendly customer support.</p><p class="note">Demo only: products, prices and ratings are sample until real products are listed.</p></div></section>
 <section id="payment"><div class="panel"><h2 data-i="payment">Payment</h2><p>Planned payment options for customers in Pakistan and around the world:</p><div class="pay"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span><span>Cash on Delivery</span><span>JazzCash</span><span>Easypaisa</span></div><p class="note">Display/planned only — no card or wallet payment is processed on this page. Orders are confirmed on WhatsApp. Availability depends on country and final provider setup.</p></div></section>
@@ -75,16 +88,37 @@ footer{margin-top:40px}.top{background:#37475a;color:#fff;text-align:center;padd
 <details><summary>How do I order?</summary><p>Add items to cart and tap “Order on WhatsApp”. We confirm price, delivery and payment before dispatch.</p></details>
 <details><summary>Can I return an item?</summary><p>Final returns policy is confirmed for real products before launch. Report damaged/wrong items on WhatsApp with photos within 48 hours.</p></details>
 <details><summary>How long is delivery?</summary><p>Pakistan typically 2–5 working days; international varies by country and courier.</p></details></section>
+<section id="security"><div class="panel"><div class="lockWrap"><div class="lockVisual" aria-hidden="true">🔒</div><div>
+<h2>Security &amp; Privacy</h2>
+<p><b>Your privacy comes first — honestly.</b> This is a static demo website. It collects and stores <b>no customer data, no passwords and no payment details on any server</b>, because there is no server or database behind this page.</p>
+<ul>
+<li><b>Sign-in is a local demo only:</b> no real account is created, and nothing you type there is sent anywhere or saved.</li>
+<li><b>HTTPS:</b> this page is served over an encrypted HTTPS connection via GitHub Pages.</li>
+<li><b>Payments:</b> no card or wallet payment is processed on this page. Orders are confirmed on WhatsApp.</li>
+<li><b>Location:</b> “Deliver to” is simply the country <b>you select yourself</b> — this site does not use GPS and does not track your location. If you are in the USA, select United States; you can change it any time to your real country.</li>
+<li><b>Stay safe:</b> never share your OTP, password or card details with anyone — we will never ask for them.</li>
+</ul>
+<p class="note">No website can honestly promise to be “unhackable”. What we can promise is collecting as little as possible: with no customer database here, there is no customer data on this site to leak.</p>
+</div></div></div></section>
 <section id="affiliate"><div class="panel"><h2>Affiliate Disclosure</h2><p>Some links may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you.</p></div></section>
-<section id="contact"><div class="panel"><h2 data-i="contact">Contact</h2><p>WhatsApp: <a href="https://wa.me/923341807887" target="_blank" rel="noopener">+92 334 1807887</a><br>Email: <a href="mailto:moonff955@gmail.com">moonff955@gmail.com</a><br>Location: Timergara, Pakistan</p></div></section>
+<section id="contact"><div class="panel"><h2 data-i="contact">Contact</h2><p>WhatsApp: <a href="https://wa.me/923341807887" target="_blank" rel="noopener noreferrer">+92 334 1807887</a><br>Email: <a href="mailto:moonff955@gmail.com">moonff955@gmail.com</a><br>Location: Timergara, Pakistan</p></div></section>
 
 <footer><div class="top" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</div>
-<div class="foot"><div><b>Get to Know Us</b><a href="#about">About</a><a href="#contact">Contact</a></div><div><b>Make Money</b><a href="#affiliate">Affiliate Disclosure</a><a href="#contact">Sell products</a></div><div><b>Payment</b><a href="#payment">All payment methods</a><a href="#payment">Cash on Delivery</a></div><div><b>Help</b><a href="#help">FAQ &amp; Returns</a><a href="#shipping">Worldwide Shipping</a><a href="#contact">Contact</a></div></div>
+<div class="foot"><div><b>Get to Know Us</b><a href="#about">About</a><a href="#contact">Contact</a></div><div><b>Make Money</b><a href="#affiliate">Affiliate Disclosure</a><a href="#contact">Sell products</a></div><div><b>Payment</b><a href="#payment">All payment methods</a><a href="#payment">Cash on Delivery</a></div><div><b>Help</b><a href="#help">FAQ &amp; Returns</a><a href="#shipping">Worldwide Shipping</a><a href="#security">Security &amp; Privacy</a><a href="#contact">Contact</a></div></div>
 <div class="legal">ShopKart sample demo. Name/logo placeholder. Prices and ratings are sample only.</div></footer>
 
-<aside class="drawer" id="drawer"><button class="x" onclick="toggleCart()">✕</button><h2 data-i="cart">Your Cart</h2><div id="items">Cart is empty.</div><p><b id="total"></b></p><a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/923341807887?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a></aside>
+<aside class="drawer" id="drawer"><button class="x" onclick="toggleCart()">✕</button><h2 data-i="cart">Your Cart</h2><div id="items">Cart is empty.</div><p><b id="total"></b></p><a class="wa" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/923341807887?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a></aside>
 
-<div class="overlay" id="countryModal"><div class="modal"><button class="x" onclick="closeModal('countryModal')">✕</button><h2>Deliver to</h2><p class="note">Search your country by name or dial code.</p><div class="field"><input id="countrySearch" placeholder="Search country or +92" oninput="renderCountries()"></div><div class="list" id="countryList"></div></div></div>
+<div class="overlay" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="modal">
+<button class="x" onclick="welcomeSkip()" aria-label="Skip welcome">✕</button>
+<h2 id="welcomeTitle">👋 Welcome to ShopKart!</h2>
+<p>Great to see you. Pick the categories you like and we will show those first — or skip and browse everything.</p>
+<div class="welcomeCats" id="welcomeCats"></div>
+<p class="note">Your choice is remembered only in your own browser on this device. Nothing is sent to a server.</p>
+<div class="welcomeActions"><button class="skipBtn" onclick="welcomeSkip()">Skip</button><button class="btn" onclick="welcomeContinue()">Continue</button></div>
+</div></div>
+
+<div class="overlay" id="countryModal"><div class="modal"><button class="x" onclick="closeModal('countryModal')">✕</button><h2>Deliver to</h2><p class="note">Search your country by name or dial code. This is chosen by you — the site does not use GPS or track your location. Please select your real country (for example, United States if you are in the USA).</p><div class="field"><input id="countrySearch" placeholder="Search country or +92" oninput="renderCountries()"></div><div class="list" id="countryList"></div></div></div>
 
 <div class="overlay" id="langModal"><div class="modal"><button class="x" onclick="closeModal('langModal')">✕</button><h2>Language</h2><p class="note">Search language. Main labels translate in English, Urdu, Arabic, Spanish, French and German.</p><div class="field"><input id="langSearch" placeholder="Search language" oninput="renderLangs()"></div><div class="list" id="langList"></div></div></div>
 
@@ -119,12 +153,17 @@ const P=[
 {n:"Men Running Shoes",c:"Fashion",p:3999,o:6500,g:"linear-gradient(135deg,#be123c,#fb7185)",i:"👟"},
 {n:"Women Handbag",c:"Fashion",p:2999,o:5200,g:"linear-gradient(135deg,#9333ea,#ec4899)",i:"👜"},
 {n:"Adjustable Dumbbell 10kg",c:"Sports",p:5499,o:8000,g:"linear-gradient(135deg,#334155,#94a3b8)",i:"🏋️"},
+{n:"Air Fryer 5L",c:"Kitchen",p:8999,o:13999,g:"linear-gradient(135deg,#9a3412,#fb923c)",i:"🍟"},
+{n:"Automatic Pet Feeder",c:"Pets",p:4599,o:7500,g:"linear-gradient(135deg,#166534,#4ade80)",i:"🐾"},
+{n:"Wireless Gaming Controller",c:"Gaming",p:3799,o:6200,g:"linear-gradient(135deg,#1e3a8a,#38bdf8)",i:"🎮"},
 {n:"Bluetooth Speaker",c:"Electronics",p:4299,o:7000,g:"linear-gradient(135deg,#0f766e,#2dd4bf)",i:"🔊"}];
-let cart=[];
+let cart=[],preferredCats=[];const WELCOME_CATS=['Sports','Kitchen','Home','Pets','Gaming','Electronics','Fashion'];let welcomePicked=new Set();
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function render(list){document.getElementById('grid').innerHTML=list.map(x=>{let i=P.indexOf(x);return `<article class="card"><h2>${x.c}</h2><div class="visual" style="background:${x.g}">${x.i}</div><div class="pname">${x.n}</div><div class="stars">★★★★☆ <span class="sample">sample rating</span></div><div><span class="deal">-${Math.round((1-x.p/x.o)*100)}%</span> <span class="price"><small>Rs</small> ${x.p.toLocaleString()}</span> <span class="old">Rs ${x.o.toLocaleString()}</span></div><p><button class="btn" onclick="add(${i})">${T[lang].add}</button></p></article>`}).join('')||'<p>No products found.</p>'}
-function filter(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;render(P.filter(x=>(c=='All'||x.c==c)&&x.n.toLowerCase().includes(q)))}
-function setCat(c){document.getElementById('cat').value=c;filter();scrollTo({top:300,behavior:'smooth'})}
+function filter(){let q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;render(P.filter(x=>(c=='All'?(preferredCats.length?preferredCats.includes(x.c):true):x.c==c)&&x.n.toLowerCase().includes(q)))}
+function setCat(c){preferredCats=[];highlightCats();document.getElementById('cat').value=c;filter();scrollTo({top:300,behavior:'smooth'})}
+function highlightCats(){document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('chosen',preferredCats.includes(b.dataset.cat)));
+let n=document.getElementById('prefNote');if(preferredCats.length){n.style.display='block';n.innerHTML='Showing your picks: <b>'+preferredCats.map(esc).join(', ')+'</b><button onclick="setCat(\'All\')">Show all</button>'}else{n.style.display='none';n.innerHTML=''}}
 function add(i){cart.push(P[i]);update()}
 function update(){document.getElementById('count').textContent=cart.length;let t=cart.reduce((s,x)=>s+x.p,0);
 document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<p>${x.i} ${x.n}<br><b>Rs ${x.p.toLocaleString()}</b></p>`).join(''):'Cart is empty.';
@@ -134,7 +173,7 @@ document.getElementById('wa').href='https://wa.me/923341807887?text='+encodeURIC
 function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
 function openModal(id){document.getElementById(id).classList.add('open');if(id=='countryModal')renderCountries();if(id=='langModal')renderLangs();if(id=='authModal')renderDials()}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){if(o.id=='welcomeModal')welcomeSeen();o.classList.remove('open')}}));
 function matchCountry(c,q){q=q.toLowerCase().replace('+','');return c.n.toLowerCase().includes(q)||c.d.replace('+','').includes(q)}
 function renderCountries(){let q=document.getElementById('countrySearch').value;document.getElementById('countryList').innerHTML=COUNTRIES.filter(c=>matchCountry(c,q)).map(c=>`<button onclick="pickCountry('${c.n}')"><span>${c.n}</span><b>${c.d}</b></button>`).join('')||'<p style="padding:12px">No country found.</p>'}
 function pickCountry(n){document.getElementById('deliverCountry').textContent='📍 '+n;closeModal('countryModal')}
@@ -147,9 +186,18 @@ document.getElementById('q').placeholder=T[lang].search;filter()}closeModal('lan
 function authTab(up){signup=up;document.getElementById('tabIn').classList.toggle('on',!up);document.getElementById('tabUp').classList.toggle('on',up);
 document.getElementById('nameField').style.display=up?'block':'none';document.getElementById('authTitle').textContent=up?'Create account':'Sign in';document.getElementById('authBtn').textContent=up?'Create account':'Sign in'}
 function authSubmit(e){e.preventDefault();let name=document.getElementById('authName').value.trim(),phone=document.getElementById('authPhone').value.trim(),email=document.getElementById('authEmail').value.trim();
-let m=document.getElementById('authMsg');m.style.display='block';
+document.getElementById('authPass').value='';let m=document.getElementById('authMsg');m.style.display='block';
 if(!phone&&!email){m.textContent='Enter mobile number or email.';return false}
 m.textContent='Demo only: '+(signup?'account preview':'sign-in preview')+' for '+(name||email||selectedDial+' '+phone)+'. No real account was created and nothing was sent to a server.';
 if(name)document.getElementById('hello').textContent='Hello, '+name.split(' ')[0];return false}
+function renderWelcome(){document.getElementById('welcomeCats').innerHTML=WELCOME_CATS.map(c=>'<button type="button" aria-pressed="'+welcomePicked.has(c)+'" class="'+(welcomePicked.has(c)?'on':'')+'" onclick="toggleWelcomeCat(\''+c+'\')">'+c+'</button>').join('')}
+function toggleWelcomeCat(c){welcomePicked.has(c)?welcomePicked.delete(c):welcomePicked.add(c);renderWelcome()}
+function welcomeSeen(){try{localStorage.setItem('shopkart_welcome_seen_v1','1')}catch(e){}}
+function welcomeSkip(){welcomeSeen();closeModal('welcomeModal')}
+function welcomeContinue(){welcomeSeen();preferredCats=[...welcomePicked];
+try{localStorage.setItem('shopkart_welcome_cats_v1',JSON.stringify(preferredCats))}catch(e){}
+closeModal('welcomeModal');document.getElementById('cat').value='All';highlightCats();filter();
+if(preferredCats.length)scrollTo({top:300,behavior:'smooth'})}
 render(P);update();
+try{if(!localStorage.getItem('shopkart_welcome_seen_v1')){renderWelcome();openModal('welcomeModal')}}catch(e){}
 </script></body></html>
