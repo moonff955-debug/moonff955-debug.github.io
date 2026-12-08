@@ -1,1 +1,139 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Green Valley Restaurant — Sample Website</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#111827}nav{display:flex;justify-content:space-between;padding:18px 24px;background:#052e16;color:#fff;font-weight:bold}header{padding:70px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,#052e16,#16a34a)}h1{font-size:44px;margin:0 0 12px}.btn{display:inline-block;margin-top:20px;background:#22c55e;color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 8px 20px #0003}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1000px;margin:28px auto;padding:0 18px}.card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 4px 18px #0001}.price{color:#16a34a;font-size:24px;font-weight:bold}footer{text-align:center;padding:28px;color:#475569}</style></head><body><nav><span>Green Valley</span><span>Home • Menu • Contact</span></nav><header><h1>Green Valley Restaurant</h1><p>Fresh food, family seating and fast service in Timergara.</p><a class="btn" href="https://wa.me/923341807887?text=Hello%2C%20I%20want%20to%20book%20a%20table">Chat on WhatsApp</a></header><section class="grid"><div class="card"><h2>Chicken Karahi</h2><p>Fresh and hot, made to order.</p><p class="price">Rs 1,800</p></div><div class="card"><h2>Family Platter</h2><p>Perfect for family dinner.</p><p class="price">Rs 3,500</p></div><div class="card"><h2>Open Daily</h2><p>11 AM – 11 PM<br>Main Bazaar, Timergara</p></div></section><footer>Sample website — client name, photos, prices and number will be replaced with real details.</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Valley Restaurant Timergara | Family Dining, Karahi & BBQ — Book on WhatsApp</title>
+<meta name="description" content="Sample premium restaurant website: menu with PKR prices, table booking on WhatsApp, timings, location and FAQ. Demo design for local businesses.">
+<meta property="og:title" content="Green Valley Restaurant — Sample Website">
+<meta property="og:description" content="Family dining in Timergara. See menu, prices and book a table on WhatsApp.">
+<meta name="theme-color" content="#052e16">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fffaf0;color:#1c1917}
+a{text-decoration:none}.sans{font-family:Arial,Helvetica,sans-serif}
+.topbar{background:#052e16;color:#fde68a;text-align:center;padding:9px 14px;font:600 13px Arial;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(5,46,22,.96);color:#fff;backdrop-filter:blur(8px)}
+.logo{font-size:22px;font-weight:bold}.logo span{color:#facc15}
+nav .links{display:flex;gap:16px;font:600 14px Arial}nav .links a{color:#fff}
+@media(max-width:640px){nav .links{display:none}}
+.hero{padding:78px 20px 64px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 20%,#facc1555,transparent 35%),radial-gradient(circle at 85% 10%,#22c55e66,transparent 40%),linear-gradient(150deg,#021f0e,#14532d 55%,#166534)}
+.badge{display:inline-block;border:1px solid #facc15;color:#fde68a;border-radius:999px;padding:7px 14px;font:700 12px Arial;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.05;margin:20px auto 14px;max-width:820px}
+.hero p{font:400 18px/1.6 Arial;max-width:640px;margin:0 auto;color:#dcfce7}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;font:700 16px Arial}
+.btn-wa{background:#22c55e;color:#fff;box-shadow:0 10px 24px #0005}
+.btn-gold{background:#facc15;color:#422006}
+.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px;font:600 13px Arial}
+.trust span{background:#ffffff1f;border:1px solid #ffffff33;padding:9px 14px;border-radius:999px}
+section{max-width:1080px;margin:0 auto;padding:56px 20px 10px}
+h2{font-size:clamp(28px,5vw,40px);text-align:center;margin:0 0 8px;color:#14532d}
+.sub{text-align:center;color:#57534e;font:400 16px Arial;margin:0 auto 30px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #fde68a;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #78350f14}
+.visual{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.v1{background:linear-gradient(135deg,#7c2d12,#ea580c)} .v2{background:linear-gradient(135deg,#14532d,#22c55e)}
+.v3{background:linear-gradient(135deg,#713f12,#facc15)} .v4{background:linear-gradient(135deg,#7f1d1d,#dc2626)}
+.v5{background:linear-gradient(135deg,#164e63,#06b6d4)} .v6{background:linear-gradient(135deg,#4a044e,#c026d3)}
+.card .body{padding:18px}.card h3{margin:0 0 6px;font-size:21px}.card p{margin:0;color:#57534e;font:400 14px/1.55 Arial}
+.price{margin-top:12px;color:#15803d;font:800 20px Arial}
+.book{background:linear-gradient(150deg,#052e16,#14532d);border-radius:26px;padding:34px 22px;color:#fff;margin-top:46px}
+.book h2{color:#fde68a}.book .sub{color:#dcfce7}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:860px;margin:0 auto}
+input,select{width:100%;padding:14px;border-radius:12px;border:0;font:400 15px Arial}
+form button{grid-column:1/-1;border:0;cursor:pointer;background:#22c55e;color:#fff;padding:16px;border-radius:999px;font:800 17px Arial}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.info .card{padding:22px}.info h3{margin-top:0;color:#14532d}
+details{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:16px 18px;margin-bottom:10px;font-family:Arial}
+summary{font-weight:700;cursor:pointer}details p{color:#57534e;line-height:1.6}
+footer{margin-top:56px;background:#052e16;color:#bbf7d0;text-align:center;padding:34px 20px 110px;font:400 14px/1.7 Arial}
+.sticky-wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#22c55e;color:#fff;font:800 15px Arial;padding:15px 20px;border-radius:999px;box-shadow:0 12px 28px #0006}
+.sample{max-width:1080px;margin:18px auto 0;padding:0 20px}
+.sample div{background:#fef3c7;border:1px dashed #d97706;color:#92400e;border-radius:12px;padding:12px 16px;font:600 13px Arial;text-align:center}
+</style>
+</head>
+<body>
+<div class="topbar">SAMPLE WEBSITE — name, prices, photos & number will be replaced with the client's real details</div>
+<nav><div class="logo">Green <span>Valley</span></div><div class="links"><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#book">Book a Table</a><a href="#visit">Visit Us</a><a href="#faq">FAQ</a></div></nav>
+
+<header class="hero">
+  <span class="badge">Family Restaurant · Timergara</span>
+  <h1>Where Every Meal Feels Like Home</h1>
+  <p>Fresh karahi, smoky BBQ and family seating — see the menu, check prices, and book your table in one tap.</p>
+  <div class="cta">
+    <a class="btn btn-wa" href="https://wa.me/923341807887?text=Hello%20Green%20Valley%2C%20I%20want%20to%20book%20a%20table">💬 WhatsApp Us</a>
+    <a class="btn btn-gold" href="#book">Book a Table</a>
+  </div>
+  <div class="trust"><span>🕚 Open Daily 11 AM – 11 PM</span><span>👨‍👩‍👧 Family Hall</span><span>📍 Main Bazaar, Timergara</span></div>
+</header>
+
+<section id="menu">
+  <h2>Our Menu</h2><p class="sub">Clear prices, no surprises. Sample menu — real dishes and prices go here.</p>
+  <div class="grid">
+    <div class="card"><div class="visual v1">🍗</div><div class="body"><h3>Chicken Karahi</h3><p>Cooked fresh to order with desi ghee, tomato and green chilli.</p><div class="price">Rs 1,800</div></div></div>
+    <div class="card"><div class="visual v4">🍖</div><div class="body"><h3>Mutton Karahi</h3><p>Slow-cooked, tender and full of flavour. Half / full available.</p><div class="price">Rs 3,200</div></div></div>
+    <div class="card"><div class="visual v2">🍢</div><div class="body"><h3>BBQ Platter</h3><p>Seekh kebab, tikka and wings — perfect for sharing.</p><div class="price">Rs 2,500</div></div></div>
+    <div class="card"><div class="visual v3">🍚</div><div class="body"><h3>Chicken Biryani</h3><p>Fragrant rice, raita and salad included.</p><div class="price">Rs 450</div></div></div>
+    <div class="card"><div class="visual v5">🥤</div><div class="body"><h3>Fresh Juices</h3><p>Seasonal fruit juices and mint lemonade.</p><div class="price">Rs 250</div></div></div>
+    <div class="card"><div class="visual v6">👨‍👩‍👧‍👦</div><div class="body"><h3>Family Deal</h3><p>Karahi + BBQ + biryani + drinks for the whole family.</p><div class="price">Rs 4,999</div></div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2><p class="sub">Sample visuals — the client's own food and hall photos will be placed here.</p>
+  <div class="grid">
+    <div class="card"><div class="visual v1">🔥</div><div class="body"><h3>Fresh from the Karahi</h3><p>Made to order, served sizzling.</p></div></div>
+    <div class="card"><div class="visual v2">🌿</div><div class="body"><h3>Family Hall</h3><p>Clean, comfortable family seating.</p></div></div>
+    <div class="card"><div class="visual v3">☕</div><div class="body"><h3>Tea & Dessert</h3><p>End your meal the desi way.</p></div></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="book">
+    <h2>Book a Table</h2><p class="sub">Fill this in — it opens WhatsApp with your booking ready to send. No app, no sign-up.</p>
+    <form id="bookingForm">
+      <input id="bkName" placeholder="Your name" required>
+      <input id="bkPhone" placeholder="Your phone number" required>
+      <input id="bkDate" type="date" required>
+      <input id="bkTime" type="time" required>
+      <select id="bkGuests"><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests (family)</option></select>
+      <button type="submit">Send Booking on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Visit Us</h2><p class="sub">Everything a customer needs, in one place.</p>
+  <div class="info">
+    <div class="card"><h3>📍 Address</h3><p class="sans">Main Bazaar Road, Timergara,<br>Lower Dir, Khyber Pakhtunkhwa<br><br><a href="https://maps.google.com/?q=Timergara" style="color:#15803d;font-weight:bold">Open in Google Maps →</a></p></div>
+    <div class="card"><h3>🕚 Timings</h3><p class="sans">Monday – Sunday<br>11:00 AM – 11:00 PM<br><br>Kitchen closes 10:30 PM</p></div>
+    <div class="card"><h3>📞 Contact</h3><p class="sans">WhatsApp / Call:<br><a href="https://wa.me/923341807887" style="color:#15803d;font-weight:bold">+92 334 1807887</a><br><br>Home delivery in nearby areas.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2><p class="sub">Quick answers for customers.</p>
+  <details><summary>Do you have a family hall?</summary><p>Yes, separate comfortable family seating is available. Book ahead on WhatsApp for weekends.</p></details>
+  <details><summary>Can I book for a dawat / party?</summary><p>Yes — choose “8+ guests” in the booking form or message us on WhatsApp for party rates.</p></details>
+  <details><summary>Do you deliver?</summary><p>Delivery is available in nearby areas. Send your order and location on WhatsApp.</p></details>
+</section>
+
+<div class="sample"><div>⚠ This is a SAMPLE demo website. No ratings or reviews are claimed. A real client's name, logo, photos, prices, timings and WhatsApp number replace everything here.</div></div>
+
+<footer>Green Valley Restaurant · Main Bazaar, Timergara<br>Open daily 11 AM – 11 PM · WhatsApp +92 334 1807887</footer>
+<a class="sticky-wa" href="https://wa.me/923341807887?text=Hello%20Green%20Valley%2C%20I%20want%20to%20book%20a%20table">💬 WhatsApp</a>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg='Hello Green Valley, I want to book a table.\n'
+    +'Name: '+document.getElementById('bkName').value+'\n'
+    +'Phone: '+document.getElementById('bkPhone').value+'\n'
+    +'Date: '+document.getElementById('bkDate').value+'\n'
+    +'Time: '+document.getElementById('bkTime').value+'\n'
+    +'Guests: '+document.getElementById('bkGuests').value;
+  window.open('https://wa.me/923341807887?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
